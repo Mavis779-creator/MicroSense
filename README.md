@@ -2,6 +2,12 @@
 
 面向 Android 手机与手表的日常腕部活动管理应用。手表感知持续微动和重复动作，手机帮助用户回看提醒、确认短休、校准个人习惯。当前为 **v1.9 测试版**，面向 OPPO 生态开发，具体机型兼容性尚未实测。
 
+## 下载 v1.9 体验版
+
+**[手机 APK](https://github.com/Mavis779-creator/MicroSense/releases/download/v1.9/MicroSense-1.9.apk)　[手表 APK](https://github.com/Mavis779-creator/MicroSense/releases/download/v1.9/MicroSense-Watch-1.9.apk)　[Release 页面](https://github.com/Mavis779-creator/MicroSense/releases/tag/v1.9)**
+
+[安装、课堂演示与常见问题](INSTALL.md)　Android 9 起。没有手表时只下载手机端即可。打开「今天」完成一次 60 秒短休，在「记录」和「改善」查看结果。私有仓库需登录有权限的 GitHub 账号。
+
 [双端安装指南](android/README.md) · [模型验证](android/模型验证-1.9.md) · [配对数据格式](android/配对数据集-1.9.md) · [电脑演示](DEMO.md)
 
 | 今天 | 记录 | 改善 | 分级干预 |
