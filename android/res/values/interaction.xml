@@ -1,0 +1,3 @@
+<resources>
+    <string name="interaction_notice">在知微内选择 1 至 5 个应用并确认开始后，最多统计 30 分钟点击与滚动事件。只保存本机分时汇总，不读取页面、输入或聊天内容。可从通知栏随时停止。关闭此服务可撤销授权。</string>
+</resources>

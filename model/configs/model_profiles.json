@@ -1,0 +1,32 @@
+{
+  "motion": {
+    "input": [150, 6],
+    "hidden_channels": 20,
+    "kernel_size": 5,
+    "dilations": [1, 2, 4, 8],
+    "dropout": 0.1,
+    "synthetic_labels": ["still", "tap", "swipe", "typing", "other"],
+    "event_head_default": false,
+    "note": "Event/count head needs event-level supervision before use."
+  },
+  "habit": {
+    "input": [150, 6],
+    "hidden_channels": 24,
+    "gate_hidden": 16,
+    "kernel_size": 5,
+    "dilations": [1, 2, 4, 8],
+    "dropout": 0.1,
+    "outputs": ["activity_logits", "gate_logits"],
+    "neutral_gate_classes": ["staying_still", "sitting", "standing"],
+    "note": "Gate suppresses non-candidate windows; the activity head distinguishes targets and confusers."
+  },
+  "decision_reference_defaults": {
+    "gate_threshold": 0.5,
+    "class_threshold": 0.5,
+    "required_consecutive_windows": 3,
+    "cooldown_seconds": 300,
+    "alert_labels": ["nail_biting"],
+    "note": "Uncalibrated starting values, not validated medical or optimal settings."
+  }
+}
+

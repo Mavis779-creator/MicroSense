@@ -1,0 +1,145 @@
+{
+  "dataset": "ADAM-Sense v1",
+  "doi": "10.17632/6g6pxwjj48.1",
+  "sha256": "9ae99022d4f95da8371900ee866684686f908664f451139def27ed60439872e5",
+  "sklearn": "1.9.0",
+  "numpy": "2.4.6",
+  "rows": 709582,
+  "windows": 4574,
+  "users": 10,
+  "channels": [
+    "Ax_w",
+    "Ay_w",
+    "Az_w",
+    "Gx_w",
+    "Gy_w",
+    "Gz_w"
+  ],
+  "threshold": 0.5,
+  "positive": "nail_biting",
+  "window": 150,
+  "stride": 150,
+  "folds": [
+    {
+      "test_users": [
+        16
+      ],
+      "tn": 778,
+      "fp": 2,
+      "fn": 92,
+      "tp": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    {
+      "test_users": [
+        3,
+        10
+      ],
+      "tn": 672,
+      "fp": 95,
+      "fn": 12,
+      "tp": 56,
+      "precision": 0.37086,
+      "recall": 0.82353,
+      "f1": 0.51142
+    },
+    {
+      "test_users": [
+        6,
+        7
+      ],
+      "tn": 546,
+      "fp": 224,
+      "fn": 3,
+      "tp": 65,
+      "precision": 0.22491,
+      "recall": 0.95588,
+      "f1": 0.36415
+    },
+    {
+      "test_users": [
+        5,
+        8,
+        14
+      ],
+      "tn": 880,
+      "fp": 189,
+      "fn": 12,
+      "tp": 94,
+      "precision": 0.33216,
+      "recall": 0.88679,
+      "f1": 0.48329
+    },
+    {
+      "test_users": [
+        2,
+        15
+      ],
+      "tn": 749,
+      "fp": 33,
+      "fn": 41,
+      "tp": 31,
+      "precision": 0.48438,
+      "recall": 0.43056,
+      "f1": 0.45588
+    }
+  ],
+  "pooled": {
+    "tn": 3625,
+    "fp": 543,
+    "fn": 160,
+    "tp": 246,
+    "precision": 0.31179,
+    "recall": 0.60591,
+    "f1": 0.41172
+  },
+  "by_activity": {
+    "ear_rubbing": {
+      "n": 426,
+      "positive": 157
+    },
+    "forehead_rubbing": {
+      "n": 418,
+      "positive": 134
+    },
+    "hair_pulling": {
+      "n": 428,
+      "positive": 20
+    },
+    "hand_scratching": {
+      "n": 415,
+      "positive": 3
+    },
+    "hand_tapping": {
+      "n": 409,
+      "positive": 42
+    },
+    "knuckles_cracking": {
+      "n": 437,
+      "positive": 19
+    },
+    "nail_biting": {
+      "n": 406,
+      "positive": 246
+    },
+    "nape_rubbing": {
+      "n": 435,
+      "positive": 37
+    },
+    "sitting": {
+      "n": 392,
+      "positive": 17
+    },
+    "smoking": {
+      "n": 429,
+      "positive": 114
+    },
+    "standing": {
+      "n": 379,
+      "positive": 0
+    }
+  },
+  "bytes": 144202
+}

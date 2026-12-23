@@ -1,0 +1,31 @@
+fold v16 clip=0 blocks=110 targets=10 tp=10 fp=1 extra=1 windows=227/290 wrong=28 precision=0.8902 recall=0.7828 parity=2.22e-16
+[6, 6, 3, 3, 6, 6, 6, 9, 9, 3] falseAt=[688]
+fold v17 clip=0 blocks=110 targets=10 tp=10 fp=1 extra=1 windows=227/290 wrong=28 precision=0.8902 recall=0.7828 parity=2.22e-16
+[6, 6, 3, 3, 6, 6, 6, 9, 9, 3] falseAt=[688]
+fold v16 clip=1 blocks=3528 targets=290 tp=66 fp=0 extra=0 windows=142/290 wrong=21 precision=0.8712 recall=0.4897 parity=2.22e-16
+fold v17 clip=1 blocks=3528 targets=290 tp=74 fp=0 extra=0 windows=143/290 wrong=21 precision=0.8720 recall=0.4931 parity=2.22e-16
+Hold 51 [11, 0, 0, 0, 0]
+Hold 52 [10, 0, 0, 0, 0]
+Hold 53 [11, 0, 0, 0, 0]
+Hold 54 [11, 0, 0, 0, 0]
+Hold 55 [10, 0, 0, 0, 0]
+Hold 56 [10, 0, 0, 0, 0]
+Hold 57 [8, 1, 1, 1, 1]
+Hold 58 [9, 0, 0, 0, 0]
+Hold 59 [10, 0, 0, 0, 0]
+Hold 60 [11, 0, 0, 0, 0]
+Samsung 2 clip 1 count 18 old 8 now 10
+Samsung 2 clip 2 count 9 old 8 now 8
+Samsung 3 clip 1 count 9 old 2 now 3
+Samsung 3 clip 2 count 4 old 4 now 4
+Samsung 4 clip 1 count 16 old 9 now 12
+Samsung 4 clip 2 count 8 old 7 now 7
+Immediate negative feedback face errors=1 target3=3
+Face control n=4 fp=0 -> 0 target3=0
+external 2 [10, 100, 0, 0]
+external 3 [25, 250, 0, 0]
+external 4 [8, 0, 1, 1]
+Drink old=true rad=true episodes=270 any=0 profiles x episodes=2700 hits=0 single=1
+Drink old=false rad=true episodes=270 any=0 profiles x episodes=2700 hits=0 single=1
+Drink old=true rad=false episodes=270 any=0 profiles x episodes=2700 hits=0 single=0
+Drink old=false rad=false episodes=270 any=0 profiles x episodes=2700 hits=0 single=0

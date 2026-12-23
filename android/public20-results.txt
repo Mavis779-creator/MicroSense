@@ -1,0 +1,9 @@
+SmartFallMM filtered Counter({'duration mismatch': 63, 'overlap below 3s': 24, 'gapped': 5, 'bad skeleton': 5, 'short stream': 4, 'could not convert string to floa': 3, 'empty skeleton': 3, "Invalid isoformat string: '0.218": 1, 'duplicate': 1})
+SmartFallMM users 20 trials 59 labels Counter({1: 17, 6: 15, 7: 14, 2: 13})
+SmartFallMM imu accuracy 0.8814 macroF1 0.8819 [[15, 1, 0, 1], [0, 13, 0, 0], [0, 0, 13, 2], [2, 0, 1, 11]]
+SmartFallMM skeleton accuracy 0.9831 macroF1 0.9842 [[17, 0, 0, 0], [0, 13, 0, 0], [1, 0, 14, 0], [0, 0, 0, 14]]
+SmartFallMM fusion accuracy 0.9831 macroF1 0.9828 [[17, 0, 0, 0], [0, 13, 0, 0], [0, 0, 14, 1], [0, 0, 0, 14]]
+UTD-MHAD users 8 trials 192 labels Counter({10: 32, 11: 32, 12: 32, 13: 32, 14: 32, 15: 32})
+UTD-MHAD imu accuracy 0.8906 macroF1 0.8910 [[28, 3, 0, 1, 0, 0], [5, 26, 0, 1, 0, 0], [0, 0, 29, 0, 0, 3], [0, 3, 0, 29, 0, 0], [0, 0, 0, 0, 31, 1], [1, 0, 2, 0, 1, 28]]
+UTD-MHAD skeleton accuracy 0.8542 macroF1 0.8541 [[19, 13, 0, 0, 0, 0], [12, 20, 0, 0, 0, 0], [0, 0, 30, 0, 0, 2], [0, 0, 0, 32, 0, 0], [0, 0, 0, 0, 32, 0], [0, 0, 0, 1, 0, 31]]
+UTD-MHAD fusion accuracy 0.9688 macroF1 0.9687 [[28, 4, 0, 0, 0, 0], [1, 31, 0, 0, 0, 0], [0, 0, 31, 0, 0, 1], [0, 0, 0, 32, 0, 0], [0, 0, 0, 0, 32, 0], [0, 0, 0, 0, 0, 32]]

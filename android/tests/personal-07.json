@@ -1,0 +1,479 @@
+{
+  "dataset": "9ae99022d4f95da8371900ee866684686f908664f451139def27ed60439872e5",
+  "labels": [
+    "nail_biting",
+    "ear_rubbing",
+    "forehead_rubbing",
+    "hair_pulling",
+    "sitting",
+    "nape_rubbing",
+    "hand_tapping"
+  ],
+  "cut": 0.25,
+  "group5": {
+    "query": 4084,
+    "positive": 336,
+    "references": 70,
+    "base": {
+      "tn": 3483,
+      "fp": 265,
+      "fn": 154,
+      "tp": 182,
+      "precision": 0.40716,
+      "recall": 0.54167,
+      "f1": 0.46488,
+      "by_activity": {
+        "ear_rubbing": 80,
+        "forehead_rubbing": 70,
+        "hair_pulling": 34,
+        "hand_scratching": 1,
+        "hand_tapping": 4,
+        "knuckles_cracking": 3,
+        "nail_biting": 182,
+        "nape_rubbing": 9,
+        "sitting": 15,
+        "smoking": 49,
+        "standing": 0
+      },
+      "by_user": {
+        "2": {
+          "tn": 310,
+          "fp": 42,
+          "fn": 4,
+          "tp": 24,
+          "precision": 0.36364,
+          "recall": 0.85714,
+          "f1": 0.51064
+        },
+        "3": {
+          "tn": 323,
+          "fp": 3,
+          "fn": 0,
+          "tp": 23,
+          "precision": 0.88462,
+          "recall": 1.0,
+          "f1": 0.93878
+        },
+        "5": {
+          "tn": 228,
+          "fp": 43,
+          "fn": 0,
+          "tp": 22,
+          "precision": 0.33846,
+          "recall": 1.0,
+          "f1": 0.50575
+        },
+        "6": {
+          "tn": 286,
+          "fp": 45,
+          "fn": 12,
+          "tp": 10,
+          "precision": 0.18182,
+          "recall": 0.45455,
+          "f1": 0.25974
+        },
+        "7": {
+          "tn": 332,
+          "fp": 23,
+          "fn": 11,
+          "tp": 21,
+          "precision": 0.47727,
+          "recall": 0.65625,
+          "f1": 0.55263
+        },
+        "8": {
+          "tn": 292,
+          "fp": 31,
+          "fn": 0,
+          "tp": 30,
+          "precision": 0.4918,
+          "recall": 1.0,
+          "f1": 0.65934
+        },
+        "10": {
+          "tn": 335,
+          "fp": 22,
+          "fn": 17,
+          "tp": 14,
+          "precision": 0.38889,
+          "recall": 0.45161,
+          "f1": 0.41791
+        },
+        "14": {
+          "tn": 305,
+          "fp": 44,
+          "fn": 22,
+          "tp": 11,
+          "precision": 0.2,
+          "recall": 0.33333,
+          "f1": 0.25
+        },
+        "15": {
+          "tn": 334,
+          "fp": 12,
+          "fn": 5,
+          "tp": 25,
+          "precision": 0.67568,
+          "recall": 0.83333,
+          "f1": 0.74627
+        },
+        "16": {
+          "tn": 738,
+          "fp": 0,
+          "fn": 83,
+          "tp": 2,
+          "precision": 1.0,
+          "recall": 0.02353,
+          "f1": 0.04598
+        }
+      }
+    },
+    "personal": {
+      "tn": 3605,
+      "fp": 143,
+      "fn": 128,
+      "tp": 208,
+      "precision": 0.59259,
+      "recall": 0.61905,
+      "f1": 0.60553,
+      "by_activity": {
+        "ear_rubbing": 24,
+        "forehead_rubbing": 31,
+        "hair_pulling": 12,
+        "hand_scratching": 1,
+        "hand_tapping": 0,
+        "knuckles_cracking": 8,
+        "nail_biting": 208,
+        "nape_rubbing": 4,
+        "sitting": 3,
+        "smoking": 60,
+        "standing": 0
+      },
+      "by_user": {
+        "2": {
+          "tn": 321,
+          "fp": 31,
+          "fn": 0,
+          "tp": 28,
+          "precision": 0.47458,
+          "recall": 1.0,
+          "f1": 0.64368
+        },
+        "3": {
+          "tn": 325,
+          "fp": 1,
+          "fn": 0,
+          "tp": 23,
+          "precision": 0.95833,
+          "recall": 1.0,
+          "f1": 0.97872
+        },
+        "5": {
+          "tn": 257,
+          "fp": 14,
+          "fn": 0,
+          "tp": 22,
+          "precision": 0.61111,
+          "recall": 1.0,
+          "f1": 0.75862
+        },
+        "6": {
+          "tn": 317,
+          "fp": 14,
+          "fn": 0,
+          "tp": 22,
+          "precision": 0.61111,
+          "recall": 1.0,
+          "f1": 0.75862
+        },
+        "7": {
+          "tn": 342,
+          "fp": 13,
+          "fn": 21,
+          "tp": 11,
+          "precision": 0.45833,
+          "recall": 0.34375,
+          "f1": 0.39286
+        },
+        "8": {
+          "tn": 318,
+          "fp": 5,
+          "fn": 0,
+          "tp": 30,
+          "precision": 0.85714,
+          "recall": 1.0,
+          "f1": 0.92308
+        },
+        "10": {
+          "tn": 349,
+          "fp": 8,
+          "fn": 9,
+          "tp": 22,
+          "precision": 0.73333,
+          "recall": 0.70968,
+          "f1": 0.72131
+        },
+        "14": {
+          "tn": 321,
+          "fp": 28,
+          "fn": 17,
+          "tp": 16,
+          "precision": 0.36364,
+          "recall": 0.48485,
+          "f1": 0.41558
+        },
+        "15": {
+          "tn": 323,
+          "fp": 23,
+          "fn": 0,
+          "tp": 30,
+          "precision": 0.56604,
+          "recall": 1.0,
+          "f1": 0.72289
+        },
+        "16": {
+          "tn": 732,
+          "fp": 6,
+          "fn": 81,
+          "tp": 4,
+          "precision": 0.4,
+          "recall": 0.04706,
+          "f1": 0.08421
+        }
+      }
+    }
+  },
+  "leave_one_out": {
+    "query": 4084,
+    "positive": 336,
+    "references": 70,
+    "base": {
+      "tn": 3548,
+      "fp": 200,
+      "fn": 133,
+      "tp": 203,
+      "precision": 0.50372,
+      "recall": 0.60417,
+      "f1": 0.54939,
+      "by_activity": {
+        "ear_rubbing": 64,
+        "forehead_rubbing": 37,
+        "hair_pulling": 23,
+        "hand_scratching": 0,
+        "hand_tapping": 4,
+        "knuckles_cracking": 2,
+        "nail_biting": 203,
+        "nape_rubbing": 3,
+        "sitting": 18,
+        "smoking": 49,
+        "standing": 0
+      },
+      "by_user": {
+        "2": {
+          "tn": 310,
+          "fp": 42,
+          "fn": 5,
+          "tp": 23,
+          "precision": 0.35385,
+          "recall": 0.82143,
+          "f1": 0.49462
+        },
+        "3": {
+          "tn": 323,
+          "fp": 3,
+          "fn": 0,
+          "tp": 23,
+          "precision": 0.88462,
+          "recall": 1.0,
+          "f1": 0.93878
+        },
+        "5": {
+          "tn": 256,
+          "fp": 15,
+          "fn": 0,
+          "tp": 22,
+          "precision": 0.59459,
+          "recall": 1.0,
+          "f1": 0.74576
+        },
+        "6": {
+          "tn": 297,
+          "fp": 34,
+          "fn": 9,
+          "tp": 13,
+          "precision": 0.2766,
+          "recall": 0.59091,
+          "f1": 0.37681
+        },
+        "7": {
+          "tn": 340,
+          "fp": 15,
+          "fn": 4,
+          "tp": 28,
+          "precision": 0.65116,
+          "recall": 0.875,
+          "f1": 0.74667
+        },
+        "8": {
+          "tn": 303,
+          "fp": 20,
+          "fn": 1,
+          "tp": 29,
+          "precision": 0.59184,
+          "recall": 0.96667,
+          "f1": 0.73418
+        },
+        "10": {
+          "tn": 338,
+          "fp": 19,
+          "fn": 15,
+          "tp": 16,
+          "precision": 0.45714,
+          "recall": 0.51613,
+          "f1": 0.48485
+        },
+        "14": {
+          "tn": 310,
+          "fp": 39,
+          "fn": 11,
+          "tp": 22,
+          "precision": 0.36066,
+          "recall": 0.66667,
+          "f1": 0.46809
+        },
+        "15": {
+          "tn": 333,
+          "fp": 13,
+          "fn": 5,
+          "tp": 25,
+          "precision": 0.65789,
+          "recall": 0.83333,
+          "f1": 0.73529
+        },
+        "16": {
+          "tn": 738,
+          "fp": 0,
+          "fn": 83,
+          "tp": 2,
+          "precision": 1.0,
+          "recall": 0.02353,
+          "f1": 0.04598
+        }
+      }
+    },
+    "personal": {
+      "tn": 3623,
+      "fp": 125,
+      "fn": 115,
+      "tp": 221,
+      "precision": 0.63873,
+      "recall": 0.65774,
+      "f1": 0.64809,
+      "by_activity": {
+        "ear_rubbing": 14,
+        "forehead_rubbing": 24,
+        "hair_pulling": 10,
+        "hand_scratching": 1,
+        "hand_tapping": 0,
+        "knuckles_cracking": 8,
+        "nail_biting": 221,
+        "nape_rubbing": 3,
+        "sitting": 3,
+        "smoking": 62,
+        "standing": 0
+      },
+      "by_user": {
+        "2": {
+          "tn": 320,
+          "fp": 32,
+          "fn": 0,
+          "tp": 28,
+          "precision": 0.46667,
+          "recall": 1.0,
+          "f1": 0.63636
+        },
+        "3": {
+          "tn": 326,
+          "fp": 0,
+          "fn": 0,
+          "tp": 23,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "5": {
+          "tn": 263,
+          "fp": 8,
+          "fn": 0,
+          "tp": 22,
+          "precision": 0.73333,
+          "recall": 1.0,
+          "f1": 0.84615
+        },
+        "6": {
+          "tn": 320,
+          "fp": 11,
+          "fn": 0,
+          "tp": 22,
+          "precision": 0.66667,
+          "recall": 1.0,
+          "f1": 0.8
+        },
+        "7": {
+          "tn": 344,
+          "fp": 11,
+          "fn": 17,
+          "tp": 15,
+          "precision": 0.57692,
+          "recall": 0.46875,
+          "f1": 0.51724
+        },
+        "8": {
+          "tn": 320,
+          "fp": 3,
+          "fn": 0,
+          "tp": 30,
+          "precision": 0.90909,
+          "recall": 1.0,
+          "f1": 0.95238
+        },
+        "10": {
+          "tn": 350,
+          "fp": 7,
+          "fn": 6,
+          "tp": 25,
+          "precision": 0.78125,
+          "recall": 0.80645,
+          "f1": 0.79365
+        },
+        "14": {
+          "tn": 325,
+          "fp": 24,
+          "fn": 11,
+          "tp": 22,
+          "precision": 0.47826,
+          "recall": 0.66667,
+          "f1": 0.55696
+        },
+        "15": {
+          "tn": 323,
+          "fp": 23,
+          "fn": 0,
+          "tp": 30,
+          "precision": 0.56604,
+          "recall": 1.0,
+          "f1": 0.72289
+        },
+        "16": {
+          "tn": 732,
+          "fp": 6,
+          "fn": 81,
+          "tp": 4,
+          "precision": 0.4,
+          "recall": 0.04706,
+          "f1": 0.08421
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "dataset": "ADAM-Sense v1",
+  "doi": "10.17632/6g6pxwjj48.1",
+  "sha256": "9ae99022d4f95da8371900ee866684686f908664f451139def27ed60439872e5",
+  "sklearn": "1.9.0",
+  "numpy": "2.4.6",
+  "rows": 709582,
+  "windows": 4574,
+  "users": 10,
+  "channels": [
+    "Ax_w",
+    "Ay_w",
+    "Az_w",
+    "Gx_w",
+    "Gy_w",
+    "Gz_w"
+  ],
+  "threshold": 0.25,
+  "positive": "nail_biting",
+  "window": 150,
+  "stride": 150,
+  "folds": [
+    {
+      "test_users": [
+        16
+      ],
+      "cut": 0.25,
+      "tn": 780,
+      "fp": 0,
+      "fn": 90,
+      "tp": 2,
+      "precision": 1.0,
+      "recall": 0.02174,
+      "f1": 0.04255
+    },
+    {
+      "test_users": [
+        3,
+        10
+      ],
+      "cut": 0.25,
+      "tn": 736,
+      "fp": 31,
+      "fn": 20,
+      "tp": 48,
+      "precision": 0.60759,
+      "recall": 0.70588,
+      "f1": 0.65306
+    },
+    {
+      "test_users": [
+        6,
+        7
+      ],
+      "cut": 0.25,
+      "tn": 701,
+      "fp": 69,
+      "fn": 28,
+      "tp": 40,
+      "precision": 0.36697,
+      "recall": 0.58824,
+      "f1": 0.45198
+    },
+    {
+      "test_users": [
+        5,
+        8,
+        14
+      ],
+      "cut": 0.25,
+      "tn": 922,
+      "fp": 147,
+      "fn": 29,
+      "tp": 77,
+      "precision": 0.34375,
+      "recall": 0.72642,
+      "f1": 0.46667
+    },
+    {
+      "test_users": [
+        2,
+        15
+      ],
+      "cut": 0.25,
+      "tn": 723,
+      "fp": 59,
+      "fn": 11,
+      "tp": 61,
+      "precision": 0.50833,
+      "recall": 0.84722,
+      "f1": 0.63542
+    }
+  ],
+  "pooled": {
+    "tn": 3862,
+    "fp": 306,
+    "fn": 178,
+    "tp": 228,
+    "precision": 0.42697,
+    "recall": 0.56158,
+    "f1": 0.48511
+  },
+  "by_activity": {
+    "ear_rubbing": {
+      "n": 426,
+      "positive": 93
+    },
+    "forehead_rubbing": {
+      "n": 418,
+      "positive": 83
+    },
+    "hair_pulling": {
+      "n": 428,
+      "positive": 42
+    },
+    "hand_scratching": {
+      "n": 415,
+      "positive": 1
+    },
+    "hand_tapping": {
+      "n": 409,
+      "positive": 6
+    },
+    "knuckles_cracking": {
+      "n": 437,
+      "positive": 3
+    },
+    "nail_biting": {
+      "n": 406,
+      "positive": 228
+    },
+    "nape_rubbing": {
+      "n": 435,
+      "positive": 9
+    },
+    "sitting": {
+      "n": 392,
+      "positive": 20
+    },
+    "smoking": {
+      "n": 429,
+      "positive": 49
+    },
+    "standing": {
+      "n": 379,
+      "positive": 0
+    }
+  },
+  "kind": "LR",
+  "context": 4,
+  "classes": [
+    "ear_rubbing",
+    "forehead_rubbing",
+    "hair_pulling",
+    "hand_scratching",
+    "hand_tapping",
+    "knuckles_cracking",
+    "nail_biting",
+    "nape_rubbing",
+    "sitting",
+    "smoking",
+    "standing"
+  ],
+  "context_counts": [
+    121,
+    121,
+    121,
+    4211
+  ],
+  "bytes": 11744
+}

@@ -1,0 +1,156 @@
+{
+  "dataset": "ADAM-Sense v1",
+  "doi": "10.17632/6g6pxwjj48.1",
+  "sha256": "9ae99022d4f95da8371900ee866684686f908664f451139def27ed60439872e5",
+  "sklearn": "1.9.0",
+  "numpy": "2.4.6",
+  "rows": 709582,
+  "windows": 4574,
+  "users": 10,
+  "channels": [
+    "Ax_w",
+    "Ay_w",
+    "Az_w",
+    "Gx_w",
+    "Gy_w",
+    "Gz_w"
+  ],
+  "threshold": 0.5,
+  "positive": "nail_biting",
+  "window": 150,
+  "stride": 150,
+  "folds": [
+    {
+      "test_users": [
+        16
+      ],
+      "kind": "ET",
+      "cut": 0.65,
+      "tn": 780,
+      "fp": 0,
+      "fn": 92,
+      "tp": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    {
+      "test_users": [
+        3,
+        10
+      ],
+      "kind": "ET",
+      "cut": 0.5,
+      "tn": 695,
+      "fp": 72,
+      "fn": 14,
+      "tp": 54,
+      "precision": 0.42857,
+      "recall": 0.79412,
+      "f1": 0.5567
+    },
+    {
+      "test_users": [
+        6,
+        7
+      ],
+      "kind": "ET",
+      "cut": 0.6,
+      "tn": 633,
+      "fp": 137,
+      "fn": 10,
+      "tp": 58,
+      "precision": 0.29744,
+      "recall": 0.85294,
+      "f1": 0.44106
+    },
+    {
+      "test_users": [
+        5,
+        8,
+        14
+      ],
+      "kind": "RF",
+      "cut": 0.6,
+      "tn": 945,
+      "fp": 124,
+      "fn": 34,
+      "tp": 72,
+      "precision": 0.36735,
+      "recall": 0.67925,
+      "f1": 0.47682
+    },
+    {
+      "test_users": [
+        2,
+        15
+      ],
+      "kind": "ET",
+      "cut": 0.55,
+      "tn": 754,
+      "fp": 28,
+      "fn": 52,
+      "tp": 20,
+      "precision": 0.41667,
+      "recall": 0.27778,
+      "f1": 0.33333
+    }
+  ],
+  "pooled": {
+    "tn": 3807,
+    "fp": 361,
+    "fn": 202,
+    "tp": 204,
+    "precision": 0.36106,
+    "recall": 0.50246,
+    "f1": 0.42019
+  },
+  "by_activity": {
+    "ear_rubbing": {
+      "n": 426,
+      "positive": 122
+    },
+    "forehead_rubbing": {
+      "n": 418,
+      "positive": 102
+    },
+    "hair_pulling": {
+      "n": 428,
+      "positive": 9
+    },
+    "hand_scratching": {
+      "n": 415,
+      "positive": 0
+    },
+    "hand_tapping": {
+      "n": 409,
+      "positive": 8
+    },
+    "knuckles_cracking": {
+      "n": 437,
+      "positive": 9
+    },
+    "nail_biting": {
+      "n": 406,
+      "positive": 204
+    },
+    "nape_rubbing": {
+      "n": 435,
+      "positive": 25
+    },
+    "sitting": {
+      "n": 392,
+      "positive": 5
+    },
+    "smoking": {
+      "n": 429,
+      "positive": 81
+    },
+    "standing": {
+      "n": 379,
+      "positive": 0
+    }
+  },
+  "kind": "RF",
+  "bytes": 72544
+}

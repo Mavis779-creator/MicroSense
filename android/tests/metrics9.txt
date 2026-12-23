@@ -1,0 +1,13 @@
+fold9 v8 windows 3528 positive 290 TP 166 FP 65 precision 0.7186 recall 0.5724 segments 9 missed 1 false 11 extra 5 FP/h 3.741 delay 9.33
+{687=5, 693=5, 922=2, 952=2, 1884=14, 1940=14, 2275=15, 2280=15, 2299=15, 3754=10, 4432=6}
+fold9 v0 windows 3528 positive 290 TP 165 FP 65 precision 0.7174 recall 0.5690 segments 8 missed 2 false 12 extra 4 FP/h 4.082 delay 8.25
+{687=5, 693=5, 917=2, 922=2, 952=2, 1884=14, 1940=14, 1959=14, 2275=15, 2280=15, 2299=15, 4432=6}
+Recovered 2587 0.1017 0.5153 0.4059 0.5733
+fold9 v9 windows 3528 positive 290 TP 176 FP 39 precision 0.8186 recall 0.6069 segments 10 missed 0 false 7 extra 6 FP/h 2.381 delay 24.00
+{687=5, 1884=14, 1942=14, 1959=14, 3557=7, 3754=10, 4147=10}
+loo9 v0 windows 3528 positive 290 TP 180 FP 56 precision 0.7627 recall 0.6207 segments 9 missed 1 false 10 extra 4 FP/h 3.401 delay 8.33
+{693=5, 917=2, 921=2, 1883=14, 1940=14, 2275=15, 2280=15, 2299=15, 3754=10, 4432=6}
+Recovered 2587 0.1017 0.5153 0.4059 0.5733
+loo9 v9 windows 3528 positive 290 TP 181 FP 43 precision 0.8080 recall 0.6241 segments 10 missed 0 false 8 extra 5 FP/h 2.721 delay 24.00
+{688=5, 917=2, 932=2, 1883=14, 1942=14, 1959=14, 2285=15, 4147=10}
+Pair parity 3528 max error=1.7763568394002505E-15

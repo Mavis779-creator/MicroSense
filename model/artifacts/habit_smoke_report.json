@@ -1,0 +1,394 @@
+{
+  "checkpoint": "..\\..\\work\\microsense_smoke\\habit_demo.pt",
+  "task": "habit",
+  "dataset": "synthetic_habit",
+  "sampling_rate_hz": 50.0,
+  "window": [
+    150,
+    6
+  ],
+  "hop_size": 25,
+  "labels": [
+    "staying_still",
+    "nail_biting",
+    "face_touch",
+    "eating",
+    "smoking",
+    "hand_tapping"
+  ],
+  "participant_split": {
+    "train": [
+      "4",
+      "3",
+      "6",
+      "5"
+    ],
+    "val": [
+      "2"
+    ],
+    "test": [
+      "1"
+    ]
+  },
+  "window_counts": {
+    "train": 528,
+    "val": 132,
+    "test": 132
+  },
+  "architecture": {
+    "total_parameters": 26336,
+    "trainable_parameters": 26336,
+    "fp32_weight_bytes_theoretical": 105344,
+    "int8_weight_bytes_theoretical": 26336
+  },
+  "selected_epoch": 4,
+  "metrics": {
+    "train": {
+      "window_count": 528,
+      "accuracy": 1.0,
+      "balanced_accuracy": 1.0,
+      "macro_f1": 1.0,
+      "macro_recall": 1.0,
+      "per_class": {
+        "staying_still": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 88
+        },
+        "nail_biting": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 88
+        },
+        "face_touch": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 88
+        },
+        "eating": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 88
+        },
+        "smoking": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 88
+        },
+        "hand_tapping": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 88
+        }
+      },
+      "confusion_matrix": [
+        [
+          88,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          88,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          88,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          88,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          88,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          88
+        ]
+      ],
+      "target_vs_rest": {
+        "label": "nail_biting",
+        "tp": 88,
+        "fn": 0,
+        "fp": 0,
+        "tn": 440,
+        "precision": 1.0,
+        "recall": 1.0,
+        "false_positive_rate": 0.0,
+        "specificity": 1.0
+      },
+      "task": "habit",
+      "gate": {
+        "accuracy": 1.0,
+        "positive_rate": 0.8887520432472229
+      }
+    },
+    "val": {
+      "window_count": 132,
+      "accuracy": 1.0,
+      "balanced_accuracy": 1.0,
+      "macro_f1": 1.0,
+      "macro_recall": 1.0,
+      "per_class": {
+        "staying_still": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 22
+        },
+        "nail_biting": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 22
+        },
+        "face_touch": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 22
+        },
+        "eating": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 22
+        },
+        "smoking": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 22
+        },
+        "hand_tapping": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 22
+        }
+      },
+      "confusion_matrix": [
+        [
+          22,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          22,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          22,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          22,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          22,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          22
+        ]
+      ],
+      "target_vs_rest": {
+        "label": "nail_biting",
+        "tp": 22,
+        "fn": 0,
+        "fp": 0,
+        "tn": 110,
+        "precision": 1.0,
+        "recall": 1.0,
+        "false_positive_rate": 0.0,
+        "specificity": 1.0
+      },
+      "task": "habit",
+      "gate": {
+        "accuracy": 1.0,
+        "positive_rate": 0.8892872929573059
+      }
+    },
+    "test": {
+      "window_count": 132,
+      "accuracy": 1.0,
+      "balanced_accuracy": 1.0,
+      "macro_f1": 1.0,
+      "macro_recall": 1.0,
+      "per_class": {
+        "staying_still": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 22
+        },
+        "nail_biting": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 22
+        },
+        "face_touch": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 22
+        },
+        "eating": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 22
+        },
+        "smoking": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 22
+        },
+        "hand_tapping": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 22
+        }
+      },
+      "confusion_matrix": [
+        [
+          22,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          22,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          22,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          22,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          22,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          22
+        ]
+      ],
+      "target_vs_rest": {
+        "label": "nail_biting",
+        "tp": 22,
+        "fn": 0,
+        "fp": 0,
+        "tn": 110,
+        "precision": 1.0,
+        "recall": 1.0,
+        "false_positive_rate": 0.0,
+        "specificity": 1.0
+      },
+      "task": "habit",
+      "gate": {
+        "accuracy": 1.0,
+        "positive_rate": 0.8894249200820923
+      }
+    }
+  },
+  "elapsed_seconds": 4.921,
+  "claims_note": "Synthetic smoke results verify code only; real-data metrics require training on the designated public or target-device data.",
+  "torchscript": {
+    "path": "..\\..\\work\\microsense_smoke\\habit_demo.pt.torchscript.pt",
+    "output_keys": [
+      "activity_logits",
+      "embedding",
+      "gate_logits"
+    ],
+    "logits_shape": [
+      1,
+      6
+    ]
+  }
+}

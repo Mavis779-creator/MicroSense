@@ -1,0 +1,42 @@
+fold v13 clip=0 blocks=110 targets=10 tp=10 fp=1 extra=3 windows=224/290 wrong=28 precision=0.8889 recall=0.7724 parity=2.22e-16
+[6, 6, 9, 6, 9, 6, 6, 9, 6, 6] falseAt=[688]
+fold v14 clip=0 blocks=110 targets=10 tp=10 fp=1 extra=1 windows=228/290 wrong=28 precision=0.8906 recall=0.7862 parity=2.22e-16
+[6, 6, 3, 3, 6, 6, 6, 9, 6, 3] falseAt=[688]
+fold v13 clip=1 blocks=3528 targets=290 tp=0 fp=0 extra=0 windows=143/290 wrong=23 precision=0.8614 recall=0.4931 parity=2.22e-16
+fold v14 clip=1 blocks=3528 targets=290 tp=43 fp=0 extra=0 windows=145/290 wrong=23 precision=0.8631 recall=0.5000 parity=2.22e-16
+fold v13 clip=2 blocks=1739 targets=143 tp=65 fp=0 extra=0 windows=154/290 wrong=27 precision=0.8508 recall=0.5310 parity=2.22e-16
+fold v14 clip=2 blocks=1739 targets=143 tp=72 fp=0 extra=0 windows=155/290 wrong=27 precision=0.8516 recall=0.5345 parity=2.22e-16
+fold v13 clip=3 blocks=1137 targets=94 tp=51 fp=2 extra=0 windows=157/290 wrong=25 precision=0.8626 recall=0.5414 parity=2.22e-16
+fold v14 clip=3 blocks=1137 targets=94 tp=53 fp=2 extra=0 windows=159/290 wrong=25 precision=0.8641 recall=0.5483 parity=2.22e-16
+fold v13 clip=-2 blocks=1739 targets=143 tp=71 fp=0 extra=0 windows=177/290 wrong=22 precision=0.8894 recall=0.6103 parity=2.22e-16
+fold v14 clip=-2 blocks=1739 targets=143 tp=79 fp=0 extra=0 windows=178/290 wrong=22 precision=0.8900 recall=0.6138 parity=2.22e-16
+fold v13 clip=-3 blocks=1137 targets=94 tp=56 fp=2 extra=0 windows=182/290 wrong=23 precision=0.8878 recall=0.6276 parity=2.22e-16
+fold v14 clip=-3 blocks=1137 targets=94 tp=59 fp=2 extra=0 windows=183/290 wrong=23 precision=0.8883 recall=0.6310 parity=2.22e-16
+loo v13 clip=0 blocks=110 targets=10 tp=10 fp=3 extra=2 windows=222/290 wrong=35 precision=0.8638 recall=0.7655 parity=2.22e-16
+[6, 6, 9, 6, 9, 6, 6, 9, 6, 9] falseAt=[697, 931, 1883]
+loo v14 clip=0 blocks=110 targets=10 tp=10 fp=3 extra=1 windows=226/290 wrong=35 precision=0.8659 recall=0.7793 parity=2.22e-16
+[6, 6, 3, 3, 6, 6, 6, 9, 6, 3] falseAt=[697, 931, 1883]
+loo v13 clip=1 blocks=3528 targets=290 tp=0 fp=0 extra=0 windows=145/290 wrong=24 precision=0.8580 recall=0.5000 parity=2.22e-16
+loo v14 clip=1 blocks=3528 targets=290 tp=42 fp=0 extra=0 windows=146/290 wrong=24 precision=0.8588 recall=0.5034 parity=2.22e-16
+loo v13 clip=2 blocks=1739 targets=143 tp=62 fp=1 extra=0 windows=152/290 wrong=28 precision=0.8444 recall=0.5241 parity=2.22e-16
+loo v14 clip=2 blocks=1739 targets=143 tp=72 fp=1 extra=0 windows=153/290 wrong=28 precision=0.8453 recall=0.5276 parity=2.22e-16
+loo v13 clip=3 blocks=1137 targets=94 tp=51 fp=4 extra=0 windows=158/290 wrong=29 precision=0.8449 recall=0.5448 parity=2.22e-16
+loo v14 clip=3 blocks=1137 targets=94 tp=53 fp=4 extra=0 windows=159/290 wrong=29 precision=0.8457 recall=0.5483 parity=2.22e-16
+loo v13 clip=-2 blocks=1739 targets=143 tp=70 fp=1 extra=0 windows=177/290 wrong=28 precision=0.8634 recall=0.6103 parity=2.22e-16
+loo v14 clip=-2 blocks=1739 targets=143 tp=78 fp=1 extra=0 windows=178/290 wrong=28 precision=0.8641 recall=0.6138 parity=2.22e-16
+loo v13 clip=-3 blocks=1137 targets=94 tp=59 fp=3 extra=0 windows=185/290 wrong=29 precision=0.8645 recall=0.6379 parity=2.22e-16
+loo v14 clip=-3 blocks=1137 targets=94 tp=61 fp=3 extra=0 windows=186/290 wrong=29 precision=0.8651 recall=0.6414 parity=2.22e-16
+Samsung 2 clip 1 count 18 old 0 now 5
+Samsung 2 clip 2 count 9 old 2 now 6
+Samsung 3 clip 1 count 9 old 0 now 1
+Samsung 3 clip 2 count 4 old 4 now 4
+Samsung 4 clip 1 count 16 old 0 now 8
+Samsung 4 clip 2 count 8 old 8 now 8
+Face control n=4 fp=0 -> 0 target3=0
+external 2 [10, 100, 0, 0]
+external 3 [25, 250, 0, 0]
+external 4 [8, 0, 3, 3]
+Drink old=true rad=true episodes=270 any=0 profiles x episodes=2700 hits=0 single=1
+Drink old=false rad=true episodes=270 any=0 profiles x episodes=2700 hits=0 single=1
+Drink old=true rad=false episodes=270 any=0 profiles x episodes=2700 hits=0 single=0
+Drink old=false rad=false episodes=270 any=0 profiles x episodes=2700 hits=0 single=0
