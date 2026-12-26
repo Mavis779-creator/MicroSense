@@ -1,4 +1,4 @@
-# 知微 v1.9 安装与体验指南
+# 知微 v1.9.1 安装与体验指南
 
 **只有安卓手机也能体验。** 建议先安装手机端，完成一次短休，再查看记录和成长树。无需编译、连接电脑或启动后端。尚未完成 OPPO 实表测试。
 
@@ -6,10 +6,19 @@
 
 | 设备 | 下载 | 应用包名 |
 |---|---|---|
-| Android 手机 | [MicroSense-1.9.apk](https://github.com/Mavis779-creator/MicroSense/releases/download/v1.9/MicroSense-1.9.apk) | cn.microsense.lab |
-| Android 手表 | [MicroSense-Watch-1.9.apk](https://github.com/Mavis779-creator/MicroSense/releases/download/v1.9/MicroSense-Watch-1.9.apk) | cn.microsense.wrist |
+| Android 手机 | [MicroSense-1.9.1.apk](https://github.com/Mavis779-creator/MicroSense/releases/download/v1.9.1/MicroSense-1.9.1.apk) | cn.microsense.lab |
+| Android 手表 | [MicroSense-Watch-1.9.1.apk](https://github.com/Mavis779-creator/MicroSense/releases/download/v1.9.1/MicroSense-Watch-1.9.1.apk) | cn.microsense.wrist |
 
 也可以在本页下方的 Assets 中选择对应 APK。Source code 是源码压缩包。私有仓库需要先登录有访问权限的 GitHub 账号。若出现 404，请确认当前登录账号已接受仓库邀请。
+
+## 每日觉察怎么用
+
+1. **无手表也能记录。** 从「今天」「记录」或「改善」进入「每日觉察」，点「＋ 记录心情」。选择已发生的时间、心情和实际场景，强度与备注选填，点「保存」。切换日期可补录过去的心情，点「回到今天」返回。
+2. **有手表时复核候选。** 同步后点「刷新当日数据」，在时间轴选择「是」「不是」或「不确定」。点「补充当时心情」可将感受关联到该事件。再次修改会替换同一事件的旧心情。
+3. **查看报告。** 只有选「是」的事件计入小时分布和情绪与场景组合。单独记录的心情不自动关联行为。若只有心情、没有已确认事件，报告显示数据不足是正常情况。明日建议依据本地规则生成，共同出现不代表因果。
+4. **管理数据。** 点「删除此心情」并确认可删除一条记录。心情与备注仅存手机，不同步至手表。清空手机数据会一并删除每日归档，重新同步可能再次导入手表旧事件。
+
+升级前建议备份重要数据。v1.9.1 沿用 v1.9 测试签名，建议两端都覆盖安装。首次读取可导入仍保留的历史明细，已被旧版覆盖的事件无法恢复。此次更新未调整识别模型或自动干预规则。
 
 ## 2. 安装手机端
 
@@ -33,11 +42,11 @@
 ## 4. 安装手表端与双端联动
 
 1. 确认手表支持独立安装 Android 9 或以上 APK，且具有加速度计、陀螺仪及可核实佩戴状态的传感器。只支持厂商专用应用的手环或手表可能无法安装。
-2. 通过手表支持的安装方式传入并打开手表 APK。两端都安装 v1.9。支持 Android 调试的测试设备也可在电脑安装 Android Platform Tools，在 APK 下载目录运行以下命令，将 WATCH_SERIAL 替换为手表序列号。
+2. 通过手表支持的安装方式传入并打开手表 APK。两端都安装 v1.9.1。支持 Android 调试的测试设备也可在电脑安装 Android Platform Tools，在 APK 下载目录运行以下命令，将 WATCH_SERIAL 替换为手表序列号。
 
 ~~~text
 adb devices
-adb -s WATCH_SERIAL install -r MicroSense-Watch-1.9.apk
+adb -s WATCH_SERIAL install -r MicroSense-Watch-1.9.1.apk
 ~~~
 
 3. 在系统蓝牙完成配对。手机进入「我的 → 配对与连接」，手表进入「授权蓝牙自动同步」，分别选中对方。首次授权后如未连接，请再次点连接。
@@ -50,13 +59,13 @@ adb -s WATCH_SERIAL install -r MicroSense-Watch-1.9.apk
 - **未收到提醒**　检查是否已开始监测、佩戴是否确认、是否处于勿扰或延后状态，以及手机通知和蓝牙权限。手机提醒依赖及时同步。
 - **没有咬指甲震动**　当前版本只记录疑似候选，供时间轴复核。省电档暂停习惯分类。个人校准建议补充喝水、托腮和摸脸对照。
 - **配对采集与日常同步**　普通体验无需开启配对采集。只有参与者知情同意后才开启限时采集。导出的 JSONL 含关键点与六轴数据，未加密，请勿公开上传。
-- **验证范围**　双端已通过模拟器安装启动验证。实际设备的识别、续航、蓝牙重连和佩戴检测仍待验证。提醒时间为工程参数，应用不作医疗诊断。
+- **验证范围**　v1.9 已通过模拟器安装启动验证，v1.9.1 通过 110 项 Android 测试及两套界面测试。实际设备的识别、续航、蓝牙重连和佩戴检测仍待验证。提醒时间为工程参数，应用不作医疗诊断。
 
 ## 6. 文件校验
 
 如需核对下载完整性，在 PowerShell 中运行 `Get-FileHash .\MicroSense*.apk -Algorithm SHA256`，比对对应文件的 SHA-256 值。
 
 ~~~text
-0369ca644f1fac65c03a99341c6a4ce195e7ffb91e56b5d5e6b1ae5941099fe2  MicroSense-1.9.apk
-b0d00fd2775ceb4c7ce539dc6f600783bb544eddfabef3948c746a9b9db22382  MicroSense-Watch-1.9.apk
+0cd1a1eff9e6cd3b2a737d8186c4669153769114d9729a1c25383674f53dcc99  MicroSense-1.9.1.apk
+0faa31708bbdae842a1c11d2f5c1b34a4e1b0da79008194b6686b8632e3c9933  MicroSense-Watch-1.9.1.apk
 ~~~

@@ -1,14 +1,14 @@
 # 知微 MicroSense
 
-面向 Android 手机与手表的日常腕部活动管理应用。手表感知持续微动和重复动作，手机帮助用户回看提醒、确认短休、校准个人习惯。当前为 **v1.9 测试版**，面向 OPPO 生态开发，具体机型兼容性尚未实测。
+面向 Android 手机与手表的日常腕部活动管理应用。手表感知持续微动和重复动作，手机帮助用户回看提醒、确认短休、校准个人习惯。当前为 **v1.9.1 测试版**，面向 OPPO 生态开发，具体机型兼容性尚未实测。
 
-## 开发版 v1.9.1 · 每日觉察
+## v1.9.1 新功能 · 每日觉察
 
-从今天、记录或改善进入每日觉察，按日期复核候选，关联或独立记录心情。只有本人确认的事件进入小时分布和场景组合。心情与备注仅保存在本机，支持单条删除和清空。详见[功能和数据说明](docs/daily-insights.md)。运行 node tests/daily-insights.test.js 检查统计逻辑（在 android 目录）。
+从今天、记录或改善进入每日觉察，按日期复核候选，关联或独立记录心情。只有本人确认的事件进入小时分布和场景组合。心情与备注仅保存在本机，支持单条删除和清空。详见[功能和数据说明](docs/daily-insights.md)。[查看每日觉察操作步骤](INSTALL.md#每日觉察怎么用)。
 
-## 下载 v1.9 体验版（不含每日觉察）
+## 下载 v1.9.1 体验版
 
-**[手机 APK](https://github.com/Mavis779-creator/MicroSense/releases/download/v1.9/MicroSense-1.9.apk)　[手表 APK](https://github.com/Mavis779-creator/MicroSense/releases/download/v1.9/MicroSense-Watch-1.9.apk)　[Release 页面](https://github.com/Mavis779-creator/MicroSense/releases/tag/v1.9)**
+**[手机 APK](https://github.com/Mavis779-creator/MicroSense/releases/download/v1.9.1/MicroSense-1.9.1.apk)　[手表 APK](https://github.com/Mavis779-creator/MicroSense/releases/download/v1.9.1/MicroSense-Watch-1.9.1.apk)　[Release 页面](https://github.com/Mavis779-creator/MicroSense/releases/tag/v1.9.1)**
 
 [安装、课堂演示与常见问题](INSTALL.md)　Android 9 起。没有手表时只下载手机端即可。打开「今天」完成一次 60 秒短休，在「记录」和「改善」查看结果。私有仓库需登录有权限的 GitHub 账号。
 
@@ -69,13 +69,14 @@ python build.py watch
 python tests/fetch_robo.py
 python build.py robo
 npm install --no-save --package-lock=false playwright
+node tests/daily-insights.test.js
 node tests/mobile.cjs
 node tests/life.cjs
 python -m pip install numpy scikit-learn
 python tests/test_paired19.py
 ~~~
 
-v1.9 发布时通过 104 项 Android 测试和两套前端交互测试。首次演示建议核对短休入账、未连接状态、时间轴反馈及会议静默。更换设备后重新校准，检查手表实际佩戴状态及最后同步时间。
+v1.9.1 通过 110 项 Android 测试和两套前端交互测试。首次演示建议核对短休入账、未连接状态、时间轴反馈及会议静默。更换设备后重新校准，检查手表实际佩戴状态及最后同步时间。
 
 ## 模型与数据
 
