@@ -80,7 +80,7 @@ function home(){
  const summary='<div class="daily">'+metricLink('permissions','今日用屏',!m.screenEnabled||!m.usageGranted?'去开启':m.daily==null?'待更新':m.daily?duration(Math.ceil(m.daily/1000)):'0 分')+metricLink('device','腕部活动',today.valid?today.hand?duration(Math.ceil(today.hand/1000)):'0 分':w.sync?'待采样':'连接手表')+metricLink('tab:1','确认短休',(today.rests||0)+' 次')+'</div>'
  let controls=a||c.notice?pair(btn(a?.level===3?'practice':'rest:0',a?.level===3?'选择练习':'开始短休','primary'),btn('later','延后 5 分钟','soft'))+btn('dismiss','本次忽略','wide small'):pair(btn('rest:0','短休 1 分钟','primary'),btn('posture','坐姿提醒','soft'))
  if(c.rest>=0){title=c.practice||'短休';note='完成一分钟后，请确认本次练习。';controls=timer()}
- return '<div class="overview">'+row(btn('device',glyph('watch')+esc(status())+glyph('more'),'deviceStatus'),s.clash?'两端冲突 · 减少打扰':s.pending?'场景待同步':s.until?'至 '+clock(s.until):'')+(c.rest>=0?'<br>':lake())+'<section class="home"><h2>'+esc(title)+'</h2>'+(note?p(esc(note)):summary)+controls+'</section>'+(c.rest>=0?'':pair(btn('expand','更多数据 ↓','pull'),btn('cal','习惯觉察  ›','pull')))+'</div><div class="stats">'+details()+'</div>'
+ return '<div class="overview">'+row(btn('device',glyph('watch')+esc(status())+glyph('more'),'deviceStatus'),s.clash?'两端冲突 · 减少打扰':s.pending?'场景待同步':s.until?'至 '+clock(s.until):'')+(c.rest>=0?'<br>':lake())+'<section class="home"><h2>'+esc(title)+'</h2>'+(note?p(esc(note)):summary)+controls+'</section>'+(c.rest>=0?'':btn('daily','记录心情 · 每日觉察','soft wide')+pair(btn('expand','更多数据 ↓','pull'),btn('cal','习惯觉察  ›','pull')))+'</div><div class="stats">'+details()+'</div>'
 }
 function timer(){return '<div class="center"><div class="dial"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="55"/><circle id="progress" cx="60" cy="60" r="55" pathLength="60"/></svg><div class="timer" id="timer" role="timer"></div></div>'+p(['放下手边的事，让手腕自然放松。','跟随圆环，按舒适节奏呼吸。','找一找周围的三种声音。','把双手轻放在腿上，感受掌心接触。'][courses.indexOf(c.practice)]||'放松片刻')+(c.practice===courses[1]?'<div class="ring">自然呼吸</div>':'')+pair(btn('abort','结束且不计入','soft'),btn('confirm','确认完成','primary'))+'</div>'}
 let countdown
@@ -129,7 +129,7 @@ function timeline(){
   groups.get(id).push(e)
  }
  let list=[...groups].filter(([id,arr])=>!filter||arr.some(e=>filter===1?e.kind==='习惯'&&!e.answer:filter===2?e.kind==='习惯':filter===3?['提醒','静默'].includes(e.kind):e.kind==='休息'))
- return (returnReport?btn('reports','‹ 返回改善报告'):'')+'<div class="row">'+btn('prev','前一天')+'<input id="day" type="date" value="'+day+'">'+btn('today','今天')+'</div>'+seg(['全部','待确认','习惯','干预','短休'],'filter',filter)+
+ return btn('daily','每日觉察报告与情绪记录　›','soft wide')+(returnReport?btn('reports','‹ 返回改善报告'):'')+'<div class="row">'+btn('prev','前一天')+'<input id="day" type="date" value="'+day+'">'+btn('today','今天')+'</div>'+seg(['全部','待确认','习惯','干预','短休'],'filter',filter)+
  (list.map(([id,arr])=>{
   let e=arr[0],first=arr.at(-1),habit=e.kind==='习惯',length=Math.max(...arr.map(x=>x.seconds||0)),start=first.t-(first.group?first.seconds*1000:0)
   let headline=habit?'疑似咬指甲':arr.length>1?'腕部活动 · '+arr.length+' 条记录':e.kind+' · '+e.detail
@@ -150,7 +150,7 @@ function effect(){
  return [...counts].map(([k,[n,x]])=>row(esc(k),x+' / '+n+' 次')).join('')+p('近 7 天可见明细中，确认短休次数 / 提醒记录数。设备离线时手机卡片可能未送达。')
 }
 function improve(){
- let head=seg(['成长森林','改善报告'],'view',view)
+ let head=seg(['成长森林','改善报告'],'view',view)+btn('daily','每日觉察报告　›','soft wide')
  if(!view){
   let next=stage()+1,days=Math.max(0,Math.ceil(7*next/4)-f.days),points=Math.max(0,next*25-f.score)
   let aim=[points?points+' 成长值':'',days?days+' 个有效日':''].filter(Boolean).join(' 和 ')
@@ -184,7 +184,7 @@ function rules(){
  let first=w.first||15
  return h('腕部持续活动 · 测试阈值（分钟）')+seg(['5/15/25','15/25/35','25/35/45'],'first',[5,15,25].indexOf(first))+p('持续微动或重复活动逐级提醒。单纯静止最多一级。疑似咬指甲只记录。')+seg(scenes,'edit',editing)+card(s.config.rules[editing].map((x,i)=>'<div class="line"><strong>'+['一级','二级','三级'][i]+'</strong><select id="level'+i+'">'+opts(actions,x&7)+'</select><label><input type="checkbox" id="sound'+i+'" '+(x&8?'checked':'')+'>声音</label></div>').join('')+p('静默记录始终无声。手机提醒需要及时同步并开启通知。两次主动提醒至少间隔 2 分钟。')+btn('save','保存'+scenes[editing]+'策略','wide primary'))
 }
-const titles={dataset:'配对采集',goal:'习惯觉察',scene:'场景与日程',rules:'分级干预',device:'我的设备',cal:'习惯觉察与校准',practice:'一分钟练习',permissions:'通知与权限',data:'隐私与数据',appearance:'外观与动画',help:'关于知微',tools:'实验工具',archive:'成长档案',clear:'清空本机记录'}
+const titles={daily:'每日觉察',dataset:'配对采集',goal:'习惯觉察',scene:'场景与日程',rules:'分级干预',device:'我的设备',cal:'习惯觉察与校准',practice:'一分钟练习',permissions:'通知与权限',data:'隐私与数据',appearance:'外观与动画',help:'关于知微',tools:'实验工具',archive:'成长档案',clear:'清空本机记录'}
 let example=0
 let records=null,question='',fusion=null
 function dataset(){
@@ -215,8 +215,58 @@ function calibration(){
  card('<div class="row"><strong>'+kinds[example]+'</strong><small>在手表上操作</small></div>'+p(hints[example])+p('标准档连续采样满 12 秒后，点「个人校准 · 留样」。选刚才的动作，尽量让它落在最后 3 秒。')+btn('device','查看手表连接','primary wide'))+
  h('误报反馈')+card(row('手机 → 手表',!w.feedbackRev?'暂无反馈':w.feedbackRev===w.echoFeedback?'已接收':'等待回传')+p('记录中选「不是」，手表收到后会比对这次动作。改为「不确定」后，下次同步会撤回这条负样本。原始六轴数据保留在手表。'))
 }
+let dailyRemove='',dailyDate=date(Date.now()),dailyData=null,dailyEditing=false,dailyLink=''
+const dailyMoodNames=['愉快','平静','紧张','烦躁','低落','无聊','疲惫','其他']
+const dailySceneNames=['未记录','学习','工作','会议','休闲','社交','日常','通勤','其他']
+async function loadDaily(){
+ dailyRemove=''
+ dailyData=await call('daily.day',{date:dailyDate})
+ dailyEditing=false;dailyLink=''
+}
+function dailyOptions(values,selected=''){return values.map(x=>'<option value="'+esc(x)+'"'+(x===selected?' selected':'')+'>'+esc(x)+'</option>').join('')}
+function dailyForm(){
+ const link=dailyData.events.find(e=>e.id===dailyLink),old=dailyData.emotions.find(e=>e.eventId&&e.eventId===dailyLink)
+ const time=link?clock(link.t):dailyDate===date(Date.now())?clock(Date.now()):'12:00'
+ return card('<h2>'+ (link?'补充行为发生时的心情':'记录心情')+'</h2>'+
+ (link?p(clock(link.t)+' · '+esc(link.detail)):'')+
+ '<label>发生时间<input id="dailyTime" type="time" value="'+time+'"'+(link?' disabled':'')+'></label>'+
+ '<label>心情<select id="dailyMood">'+(old?'':'<option value="" selected disabled>请选择心情</option>')+dailyOptions(dailyMoodNames,old?.mood)+'</select></label>'+
+ '<label>实际活动场景<select id="dailyScene">'+dailyOptions(dailySceneNames,old?.scene||'未记录')+'</select></label>'+
+ '<label>感受强度（选填）<select id="dailyIntensity">'+[0,1,2,3,4,5].map(i=>'<option value="'+i+'"'+(i===(old?.intensity||0)?' selected':'')+'>'+(i||'不记录')+'</option>').join('')+'</select></label>'+
+ '<label>备注（选填）<textarea id="dailyNote" maxlength="160" placeholder="当时发生了什么？">'+esc(old?.note||'')+'</textarea></label>'+
+ p('仅由本人填写，系统不会根据腕部动作判断情绪。')+pair(btn('dailyCancel','取消','soft'),btn('dailySave','保存','primary')))
+}
+function dailyPage(){
+ if(!dailyData||dailyData.date!==dailyDate)return card('正在读取当日记录…')
+ const a=window.DailyInsights.analyze(dailyData),c=a.counts,labels={confirmed:'已确认',rejected:'已排除',uncertain:'不确定',pending:'待确认'}
+ const linked=new Map(a.emotions.filter(x=>x.eventId).map(x=>[x.eventId,x]))
+ const items=[...a.events.map(x=>({type:'event',x})),...a.emotions.filter(x=>!x.eventId).map(x=>({type:'mood',x}))].sort((a,b)=>a.x.t-b.x.t)
+ const moodLine=x=>row(esc(x.mood)+(x.intensity?' · '+x.intensity+'/5':''),esc(x.scene))+p(esc(x.note||'')+(x.created-x.t>600000?' · 事后填写':''))+(dailyRemove===x.id?pair(btn('dailyAsk','取消'),btn('dailyDelete:'+x.id,'确认删除心情和备注','soft')):btn('dailyAsk:'+x.id,'删除此心情','small'))
+ const detail=items.map(({type,x})=>{
+  if(type==='mood')return card(row(clock(x.t),'主动心情记录')+moodLine(x))
+  const habit=x.kind==='习惯',emotion=linked.get(x.id),label=habit?labels[window.DailyInsights.status(x)]:''
+  return card(row(clock(x.t),esc(x.scene?'提醒模式 · '+x.scene:''))+'<strong>'+esc(x.detail||x.kind)+'</strong>'+
+  p([label,x.seconds?x.seconds+' 秒':'',x.source==='watch'?'手表':'手机'].filter(Boolean).map(esc).join(' · '))+
+  (habit?'<div class="pair">'+['是','不是','不确定'].map(z=>btn('dailyReview:'+x.id+'|'+z,z,'soft')).join('')+'</div>'+
+   btn('dailyEmotion:'+x.id,emotion?'修改当时心情':'补充当时心情','wide soft')+(emotion?moodLine(emotion):''):''))
+ }).join('')
+ const max=Math.max(1,...a.hours)
+ const chart='<div class="dailyHours" aria-label="确认行为按小时分布">'+a.hours.map((n,i)=>'<div title="'+i+'时：'+n+'次"><span style="height:'+(n?n/max*100:0)+'%"></span><small>'+ (i%4===0?i:'')+'</small></div>').join('')+'</div>'
+ return '<div class="row">'+btn('dailyPrev','前一天')+'<input type="date" id="dailyDate" max="'+date(Date.now())+'" value="'+dailyDate+'">'+btn('dailyNext','后一天')+'</div>'+pair(btn('dailyToday','回到今天','soft'),btn('dailyReload','刷新当日数据','soft'))+
+ (dailyEditing?dailyForm():btn('dailyEmotion','＋ 记录心情','primary wide'))+
+ card('<h2>当日概览</h2>'+grid([['候选行为',a.habits+' 次'],['本人确认',c.confirmed+' 次'],['已排除',c.rejected+' 次'],['待确认 / 不确定',(c.pending+c.uncertain)+' 次'],['心情记录',a.emotions.length+' 次'],['确认短休',a.rests+' 次']])+
+ p('最近同步的当日腕部有效采样：'+(dailyData.validSeconds==null?'暂无数据':dailyData.validSeconds?duration(dailyData.validSeconds):'0 秒'))+
+ p('统计仅覆盖手机已收到的事件和主动记录；未监测或尚未同步的时段未知。'))+
+ card('<h2>确认行为的时段</h2>'+chart+p('0、4、8、12、16、20 时；各柱为对应小时的确认次数。'))+
+ card('<h2>情绪与场景</h2>'+p('已确认 '+c.confirmed+' 次，其中 '+a.tagged+' 次有直接关联的心情；另有 '+a.independent+' 条独立心情记录。')+
+ (a.cross.length?a.cross.map(x=>row(esc(x.scene+' · '+x.mood),x.count+' 次')).join(''):p('数据不足，可先确认候选行为并补充当时心情。'))+
+ p('仅描述共同出现的记录。模式标签并不代表实际活动，暂不计算场景频率或推断因果。'))+
+ card('<h2>明日建议</h2>'+a.advice.map(x=>p(esc(x))).join('')+btn('practice','选择一分钟练习','soft wide'))+
+ '<h3>行为与情绪时间轴</h3>'+(detail||card(p('当天还没有记录。未监测不代表没有行为。')))
+}
 function more(){
  switch(sub){
+ case 'daily':return dailyPage()
  case 'goal':return card('<h2>日常负荷管理</h2>'+p('默认记录腕部持续活动。开启习惯觉察后，手表还会记录疑似咬指甲，供你回看确认。')+btn(w.goal>=2?'goal:1':'goal:3',w.goal>=2?'关闭习惯觉察':'同时开启习惯觉察','primary wide')+btn('cal','相机与个人校准','soft wide'))
  case 'scene':return scene()
  case 'rules':return rules()
@@ -226,7 +276,7 @@ function more(){
  case 'practice':return group(courses.map((x,i)=>['rest:'+i,x,'60 秒']))+p('可随时结束。满一分钟后主动确认才计入成长。')
  case 'permissions':return card(p('查看今日用屏，请先授权使用情况访问，再开启用屏统计。'))+group([['requestPermissions','允许通知',w.notices?'已开启':'申请'],['usage','使用情况权限',m.usageGranted?'已授权':'设置'],['screen','统计用屏时长',m.screenEnabled?'关闭':'开启'],['old:cross','跨应用监测','选择应用'],['settings','系统应用设置','']])
  case 'appearance':return group([['motion','减少动态效果',localStorage.still?'已开启':'已关闭']])
- case 'data':return card(p('相机仅在主动检测时运行，不保存画面。日常校准仅同步标签、时间与靠近时长。另行开启配对采集后，所选 3 秒六轴与关键点保存在手机，可单独删除和导出。清理两端需分别操作。')+btn('clear','清空手机本地数据','soft wide'))
+ case 'data':return card(p('每日行为明细和心情仅保存在手机本地。清空手机记录也会删除每日觉察数据。')+p('相机仅在主动检测时运行，不保存画面。日常校准仅同步标签、时间与靠近时长。另行开启配对采集后，所选 3 秒六轴与关键点保存在手机，可单独删除和导出。清理两端需分别操作。')+btn('clear','清空手机本地数据','soft wide'))
  case 'clear':return card(p('将删除手机记录、校准、森林和设置并停止同步。无法撤销，已导出的文件不受影响。')+pair(btn('back','取消','soft'),btn('erase','确认删除','primary')))
  case 'help':return card('<h2>知微 1.9</h2>'+p('手表感知，手机复盘。标准档每 3 秒处理一批数据，检查相隔 1 秒的重叠窗口。适用于可安装 Android 应用且具备所需传感器的设备。OPPO 实机兼容性待验证。')+p('每轮采样最多两小时。活动提示描述姿势和微动，不能诊断劳损。提醒由动作持续时间与场景决定，活跃度仅用于复盘。'))
  case 'tools':return group([['old:menu','手势实验',''],['old:personal','手机六轴样本',''],['old:wrist','腕部模型实验',''],['old:model','离线自检',''],['demo','原版演示','示例数据']])
@@ -317,6 +367,33 @@ async function refresh(top=false,source=''){
 }
 async function act(key){
  let [a,v]=key.split(':'),i=+v,top=false
+ if(a==='daily'){dailyDate=tab===1&&day<=date(Date.now())?day:date(Date.now());await loadDaily();if(!sub)scrolls[tab]=main.scrollTop;sub='daily';return render(true)}
+ if(a==='dailyReload'){await loadDaily();return render(true)}
+ if(a==='dailyPrev'||a==='dailyNext'||a==='dailyToday'){
+   const dt=new Date(dailyDate+'T12:00:00');dt.setDate(dt.getDate()+(a==='dailyPrev'?-1:1))
+   dailyDate=a==='dailyToday'?date(Date.now()):date(dt)
+   if(dailyDate>date(Date.now()))dailyDate=date(Date.now())
+   await loadDaily();return render(true)
+ }
+ if(a==='dailyEmotion'){dailyLink=v||'';dailyEditing=true;return render(true)}
+ if(a==='dailyCancel'){dailyLink='';dailyEditing=false;return render()}
+ if(a==='dailySave'){
+   if(!$('#dailyMood').value)return toast('请选择心情')
+   const time=$('#dailyTime').value,t=new Date(dailyDate+'T'+time).getTime()
+   if(!dailyLink&&(!Number.isFinite(t)||t>Date.now()))return toast('请选择已发生的时间')
+   await call('daily.emotion.add',{mood:$('#dailyMood').value,scene:$('#dailyScene').value,intensity:Number($('#dailyIntensity').value),note:$('#dailyNote').value,t:dailyLink?Date.now():t,eventId:dailyLink})
+   await loadDaily();toast('心情已记录');return render()
+ }
+ if(a==='dailyAsk'){dailyRemove=v||'';return render()}
+ if(a==='dailyDelete'){await call('daily.emotion.delete',{id:v});await loadDaily();return render()}
+ if(a==='dailyReview'){
+   const [eventId,answer]=v.split('|')
+   const event=dailyData.events.find(x=>x.id===eventId)
+   if(!event||event.kind!=='习惯')return
+   const reviewed=await call('review',{event:eventId,answer,context:(event.answer||'').split(' · ').slice(1).join(' · ')})
+   w=reviewed;if(!w.goal)w.goal=1;events=[...w.events,...w.local].sort((a,b)=>b.t-a.t)
+   await loadDaily();return render()
+ }
  if(a==='posture'||a==='lens'||a==='shoot')return call('cameraCheck',{habit:a!=='posture',study:a==='shoot',minutes:i===5?5:1})
  if(a==='fuse'){fusion=await call('paired',{op:'fusion'});return render()}
  if(a==='ask'){question=v;return render(true)}
@@ -392,9 +469,14 @@ function run(a){
  act(a).catch(e=>toast(e.message)).finally(()=>{busy=false;if(queued){const next=queued;queued='';run(next)}})
 }
 root.addEventListener('click',e=>{let key=e.target.closest('[data-a]')?.dataset.a;if(key)run(key)})
-main.onchange=e=>{if(e.target.id==='day'&&e.target.value){day=e.target.value;open='';render()}}
+main.onchange=e=>{
+ if(e.target.id==='day'&&e.target.value){day=e.target.value;open='';render()}
+ if(!busy&&e.target.id==='dailyDate'&&e.target.value&&e.target.value<=date(Date.now())){
+   dailyDate=e.target.value;run('dailyReload')
+ }
+}
 window.lifeBack=()=>run('back')
-window.lifeOpen=async()=>{try{if((await call('care.open')).show){tab=0;sub='';expand=false;scrolls[0]=0;main.scrollTop=0}else if(w&&['scene','rules'].includes(sub))return;await refresh()}catch(e){toast(e.message);if(!w)main.innerHTML=btn('refresh','重新载入','primary')}}
+window.lifeOpen=async()=>{try{if((await call('care.open')).show){tab=0;sub='';expand=false;scrolls[0]=0;main.scrollTop=0}else if(w&&(['scene','rules'].includes(sub)||sub==='daily'&&dailyEditing))return;await refresh()}catch(e){toast(e.message);if(!w)main.innerHTML=btn('refresh','重新载入','primary')}}
 nav.style.display='none';main.innerHTML=card('正在读取本机记录…');document.addEventListener('visibilitychange',tick)
 setInterval(()=>{if(!document.hidden&&!busy&&document.querySelector('#lab').hidden&&(sub==='device'||sub==='cal'||(!sub&&tab===0&&!expand)||(!sub&&tab===1&&!open&&root.activeElement?.tagName!=='INPUT')))run('refresh')},15000)
 })()

@@ -18,7 +18,7 @@ async function main(){
       return fs.existsSync(file)?r.fulfill({path:file}):r.fulfill({status:404})
     })
     await page.addInitScript(()=>{
-      let target=0,answer=""
+      let target=0,answer="",moods=[]
       let tracking=false, active=false, goal=3, events=[], options={limit:20,alerts:true}
       window.calls=[]
       window.androidBridge={send(id,method,json){
@@ -32,6 +32,9 @@ async function main(){
           case 'scenes':result={name:'日常',id:0,action:[1,3,5],config:{rules:[[1,3,5],[1,2,3],[0,0,1],[1,4,5],[0,0,0]],slots:[]}};break
           case 'paired':result=p.op==='fusion'?{message:'同侧对照不足'}:{participant:'test0001',ready:true,total:2,counts:{7:2}};break
           case 'cameraCheck':result={};break
+          case 'daily.day':result={date:p.date,events:[{id:'evt1',kind:'习惯',detail:'疑似咬指甲',t:Date.now(),answer}],emotions:moods};break
+          case 'daily.emotion.add':moods=[{...p,id:'m1',created:Date.now()}];break
+          case 'daily.emotion.delete':moods=[];break
           case 'review':
             if(p.setting==='goal')target=p.value
             if(p.answer)answer=p.answer
@@ -87,6 +90,18 @@ async function main(){
     await click('metric:4')
     await click('span:2')
     await click('tab:1')
+    await click('daily')
+    await click('dailyEmotion:evt1')
+    await page.locator('#dailyMood').selectOption({label:'平静'})
+    await page.locator('#dailyNote').fill('<b>示例</b>')
+    await click('dailySave')
+    await page.getByText('<b>示例</b>',{exact:true}).waitFor()
+    await click('dailyReview:evt1|是')
+    await page.getByText(/已确认 1 次，其中 1 次/).waitFor()
+    await click('dailyAsk:m1')
+    await click('dailyDelete:m1')
+    await page.getByText(/已确认 1 次，其中 0 次/).waitFor()
+    await click('back')
     await click('open:evt1')
     await click('reason:1')
     assert.equal(await page.locator('#context').inputValue(),'托腮')

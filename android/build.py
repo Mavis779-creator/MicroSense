@@ -33,9 +33,9 @@ if "test" in sys.argv:
 if "robo" in sys.argv:
     tmp=out/"tmp"
     tmp.mkdir(exist_ok=True)
-    compile_java(out/"ui", [*Path("src").rglob("*.java"),"tests/AndroidTest.java"],["build/robo/*"])
+    compile_java(out/"ui", [*Path("src").rglob("*.java"),"tests/AndroidTest.java","tests/DailyStoreTest.java"],["build/robo/*"])
     run("java",f"-Djava.io.tmpdir={tmp.resolve()}","-Drobolectric.offline=true","-Drobolectric.dependency.dir=build/robo",
-        "-cp","build/ui;build/robo/*;build/tensorflow-lite-api.jar;build/tensorflow-lite.jar","org.junit.runner.JUnitCore","cn.microsense.lab.AndroidTest")
+        "-cp","build/ui;build/robo/*;build/tensorflow-lite-api.jar;build/tensorflow-lite.jar","org.junit.runner.JUnitCore","cn.microsense.lab.AndroidTest","cn.microsense.lab.DailyStoreTest")
     sys.exit()
 
 watch="watch" in sys.argv
@@ -49,7 +49,7 @@ if classes.exists():
     if classes.resolve()!=Path.cwd()/out/"classes":
         raise ValueError("Refusing to clean a redirected build directory")
     shutil.rmtree(classes)
-watch_classes={"PairedData","ClipCache","Temporal","Trail","Brief","Contrast","Scenes","AutoPipe","Journal","WatchActivity","WatchMonitor","WristMotion","WristLink","WristModel","Personal","SignalBuffer","History","Session","Usage","Dashboard","ScreenIntervals"}
+watch_classes={"PairedData","ClipCache","Temporal","Trail","Brief","Contrast","Scenes","AutoPipe","Journal","WatchActivity","WatchMonitor","WristMotion","WristLink","WristModel","Personal","SignalBuffer","History","Session","Usage","Dashboard","ScreenIntervals","DailyStore"}
 compile_java(classes,[p for p in Path("src").rglob("*.java") if
     (p.stem in watch_classes if watch else p.stem not in {"MainActivity","WatchActivity","WatchMonitor"})])
 assets=[Path("assets/cross19.bin"),Path("assets/temporal.bin"),Path("assets/brief.bin"),Path("assets/contrast.bin"),Path("assets/pair.bin"),Path("assets/wrist.bin"),Path("assets/wrist.json")] if watch else sorted(Path("assets").rglob("*"))
@@ -76,7 +76,7 @@ if not key.exists():
     run("keytool","-genkeypair","-alias","lab","-keyalg","RSA","-keysize","2048",
         "-validity","3650","-keystore",key,"-storepass","android","-dname","CN=MicroSense Local Debug")
 sign=["java","-jar",bt/"lib/apksigner.jar"]
-apk=out/("MicroSense-Watch-1.9.apk" if watch else "MicroSense-1.9.apk")
+apk=out/("MicroSense-Watch-1.9.1.apk" if watch else "MicroSense-1.9.1.apk")
 run(*sign,"sign","--ks",key,"--ks-pass","pass:android","--out",apk,out/"aligned.apk")
 run(*sign,"verify","--verbose",apk)
 run(bt/"zipalign.exe","-c","4",apk)

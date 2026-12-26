@@ -112,7 +112,9 @@ final class WristLink {
         e.putLong("grantUntil",System.currentTimeMillis()+grant).putString("grant",obj.optString("collectSession",""))
             .putString("grantPeer",store(c).getString("peer",""));
         Scenes.incoming(e,obj);e.putInt("watchBuild",obj.optInt("watchBuild",0)).putString("echoFeedback",obj.optString("echoFeedback",""));
+        DailyStore.capture(c); // preserve the previous window before replacement
         if(!e.putLong("sync",System.currentTimeMillis()).commit())throw new IOException();
+        DailyStore.capture(c); // archive validated, newly received events
     }
     final Activity a;
     final boolean send;
@@ -149,7 +151,7 @@ final class WristLink {
         String previous=p.getString("source",p.getString("peer",""));
         if(!previous.isEmpty()&&!previous.equals(address)&&p.getLong("sync",0)>0){
             new AlertDialog.Builder(a).setTitle("切换设备？")
-                .setMessage(send?"最近 30 天汇总和腕表事件会发往新手机。":"新表的汇总与时间轴将覆盖原表同期记录。")
+                .setMessage(send?"最近 30 天汇总和腕表事件会发往新手机。":"新表的汇总将覆盖原表同期汇总；已保存的每日事件仍保留。")
                 .setNegativeButton("取消",null).setPositiveButton("切换",(d,i)->select(peer,true)).show();
         }else select(peer,false);
     }

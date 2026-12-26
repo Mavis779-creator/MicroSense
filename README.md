@@ -2,7 +2,11 @@
 
 面向 Android 手机与手表的日常腕部活动管理应用。手表感知持续微动和重复动作，手机帮助用户回看提醒、确认短休、校准个人习惯。当前为 **v1.9 测试版**，面向 OPPO 生态开发，具体机型兼容性尚未实测。
 
-## 下载 v1.9 体验版
+## 开发版 v1.9.1 · 每日觉察
+
+从今天、记录或改善进入每日觉察，按日期复核候选，关联或独立记录心情。只有本人确认的事件进入小时分布和场景组合。心情与备注仅保存在本机，支持单条删除和清空。详见[功能和数据说明](docs/daily-insights.md)。运行 node tests/daily-insights.test.js 检查统计逻辑（在 android 目录）。
+
+## 下载 v1.9 体验版（不含每日觉察）
 
 **[手机 APK](https://github.com/Mavis779-creator/MicroSense/releases/download/v1.9/MicroSense-1.9.apk)　[手表 APK](https://github.com/Mavis779-creator/MicroSense/releases/download/v1.9/MicroSense-Watch-1.9.apk)　[Release 页面](https://github.com/Mavis779-creator/MicroSense/releases/tag/v1.9)**
 
@@ -52,8 +56,8 @@ python build.py watch
 
 | 目标 | 文件路径（相对仓库根目录） | 包名 |
 |---|---|---|
-| 手机 | android/build/MicroSense-1.9.apk | cn.microsense.lab |
-| 手表 | android/build/watch/MicroSense-Watch-1.9.apk | cn.microsense.wrist |
+| 手机 | android/build/MicroSense-1.9.1.apk | cn.microsense.lab |
+| 手表 | android/build/watch/MicroSense-Watch-1.9.1.apk | cn.microsense.wrist |
 
 最低 Android 9。分别将两个文件安装在对应设备。首次构建在本机生成测试签名，两端请在同一构建目录打包。仓库不包含原签名，重建包可能无法覆盖旧版，请先备份数据。模拟器能验证安装与页面流程，不能代替实表蓝牙、息屏续航和离腕测试。
 

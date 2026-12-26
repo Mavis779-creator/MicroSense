@@ -104,3 +104,11 @@ button:disabled{opacity:.48;box-shadow:none;pointer-events:none}.still #progress
 .breakdown div{display:grid;grid-template-columns:5em 1fr 4em;align-items:center;gap:8px}
 .breakdown progress{width:100%;height:8px;accent-color:currentColor}
 .breakdown span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+
+/* Daily reflection, using the existing phone card and button styles. */
+.dailyHours{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:3px;height:96px;padding:8px 0 20px}
+.dailyHours>div{position:relative;display:flex;align-items:flex-end;height:100%;min-width:0}
+.dailyHours>div>span{display:block;width:100%;border-radius:4px 4px 0 0;background:#4b8572}
+.dailyHours small{position:absolute;bottom:-19px;left:0;font-size:10px;color:inherit}
+#dailyTime,#dailyMood,#dailyScene,#dailyIntensity,#dailyNote{display:block;width:100%;box-sizing:border-box;margin:6px 0 12px;padding:9px;border:1px solid #c7d7cc;border-radius:9px;background:transparent;color:inherit;font:inherit}
+#dailyNote{min-height:72px;resize:vertical}

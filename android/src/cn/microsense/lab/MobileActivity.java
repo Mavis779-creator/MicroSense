@@ -320,6 +320,9 @@ public final class MobileActivity extends Activity implements SensorEventListene
                 if(args.has("cfg")||args.has("scene")){notifications.cancel(83);Care.cancel(this);}
                 reply(id,Scenes.command(WristLink.store(this),args),null);return;
             }
+            case "daily.day":async(id,()->DailyStore.day(this,args.getString("date")));return;
+            case "daily.emotion.add":async(id,()->DailyStore.addEmotion(this,args));return;
+            case "daily.emotion.delete":async(id,()->{DailyStore.removeEmotion(this,args.getString("id"));return null;});return;
             case "review":{
                 SharedPreferences p=WristLink.store(this);
                 if(p.getInt("goal",0)==0)p.edit().putInt("goal",1).apply();
@@ -336,7 +339,9 @@ public final class MobileActivity extends Activity implements SensorEventListene
                     String key=UUID.fromString(args.getString("event")).toString();
                     String answer=args.getString("answer"),context=args.optString("context","");
                     if(!Arrays.asList("是","不是","不确定").contains(answer)||context.length()>18)throw new IllegalArgumentException();
-                    p.edit().putString("feedbackRev",UUID.randomUUID().toString()).putString("fb"+key,answer+(context.isEmpty()?"":" · "+context)).putInt("review"+LocalDate.now(),1).apply();
+                    String feedback=answer+(context.isEmpty()?"":" · "+context);
+                    p.edit().putString("feedbackRev",UUID.randomUUID().toString()).putString("fb"+key,feedback).putInt("review"+LocalDate.now(),1).apply();
+                    IO.execute(()->{try{DailyStore.feedback(this,key,feedback);}catch(Exception ex){android.util.Log.w("DailyStore","Feedback archive deferred");}});
                 }
                 reply(id,Journal.report(p).put("local",Growth.local(p)).put("phone",monitor).put("at",p.getLong("at",0))
                     .put("notices",notifications.areNotificationsEnabled()).put("listening",SyncService.current!=null&&p.contains("peer")).put("radio",SyncService.current==null||!p.contains("peer")?"同步未运行":p.getString("radio","等待同步")),null);return;
@@ -357,11 +362,17 @@ public final class MobileActivity extends Activity implements SensorEventListene
                     String ref=c.getString("origin","");
                     if(op.equals("later")||op.equals("dismiss")){
                         String target=args.optString("ref","");
-                        Growth.record(w,op,target,"");notifications.cancel(83);
+                        JSONArray previous=Growth.local(w);Growth.record(w,op,target,"");notifications.cancel(83);
+                        JSONArray current=Growth.local(w);
+                        if(previous.length()>=220)current.put(previous.getJSONObject(0));
+                        IO.execute(()->DailyStore.archiveLocal(this,current));
                         if(!target.isEmpty()){reply(id,Care.state(this),null);return;}
                     }
                     if(op.equals("confirm")&&before>=60000){
-                        Growth.record(w,op,ref,c.getString("practice","短休")+" · 已确认");notifications.cancel(83);
+                        JSONArray previous=Growth.local(w);Growth.record(w,op,ref,c.getString("practice","短休")+" · 已确认");notifications.cancel(83);
+                        JSONArray current=Growth.local(w);
+                        if(previous.length()>=220)current.put(previous.getJSONObject(0));
+                        IO.execute(()->DailyStore.archiveLocal(this,current));
                     }
                     Care.act(this,op,args.optInt("value",0));
                 }
@@ -433,7 +444,7 @@ public final class MobileActivity extends Activity implements SensorEventListene
                 lab.exit(false);InteractionService.stop();stopMonitor();notifications.cancel(4);
                 Care.finish(this);Care.data(this).edit().clear().apply();
                 stopSync();synchronized(WristLink.class){link.close();WristLink.store(this).edit().clear().apply();}
-                async(id,()->{screenCache.clear();PairedData.clear(this);db.clear();if(!prefs.edit().clear().commit())throw new IOException();return null;});return;
+                async(id,()->{DailyStore.clear(this);screenCache.clear();PairedData.clear(this);db.clear();if(!prefs.edit().clear().commit())throw new IOException();return null;});return;
             case "openSettings":
                 startActivity("usage".equals(args.getString("section"))?new Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS):
                     new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,Uri.parse("package:"+getPackageName())));break;
