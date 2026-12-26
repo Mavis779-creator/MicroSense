@@ -10,7 +10,7 @@
 
 **[手机 APK](https://github.com/Mavis779-creator/MicroSense/releases/download/v1.9.1/MicroSense-1.9.1.apk)　[手表 APK](https://github.com/Mavis779-creator/MicroSense/releases/download/v1.9.1/MicroSense-Watch-1.9.1.apk)　[Release 页面](https://github.com/Mavis779-creator/MicroSense/releases/tag/v1.9.1)**
 
-[安装、课堂演示与常见问题](INSTALL.md)　Android 9 起。没有手表时只下载手机端即可。打开「今天」完成一次 60 秒短休，在「记录」和「改善」查看结果。私有仓库需登录有权限的 GitHub 账号。
+[安装、课堂演示与常见问题](INSTALL.md)　Android 9 起。没有手表时只下载手机端即可。打开「今天」完成一次 60 秒短休，在「记录」和「改善」查看结果。可直接下载，无需登录 GitHub。
 
 [双端安装指南](android/README.md) · [模型验证](android/模型验证-1.9.md) · [配对数据格式](android/配对数据集-1.9.md) · [电脑演示](DEMO.md)
 

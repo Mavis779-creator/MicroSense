@@ -9,7 +9,7 @@
 | Android 手机 | [MicroSense-1.9.1.apk](https://github.com/Mavis779-creator/MicroSense/releases/download/v1.9.1/MicroSense-1.9.1.apk) | cn.microsense.lab |
 | Android 手表 | [MicroSense-Watch-1.9.1.apk](https://github.com/Mavis779-creator/MicroSense/releases/download/v1.9.1/MicroSense-Watch-1.9.1.apk) | cn.microsense.wrist |
 
-也可以在本页下方的 Assets 中选择对应 APK。Source code 是源码压缩包。私有仓库需要先登录有访问权限的 GitHub 账号。若出现 404，请确认当前登录账号已接受仓库邀请。
+也可以在本页下方的 Assets 中选择对应 APK。Source code 是源码压缩包。可直接下载，无需登录 GitHub。
 
 ## 每日觉察怎么用
 
